@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chathuranga AI — Official AI Learning Assistant</title>
+    <meta name="description" content="Chathuranga AI — your personal AI tutor for ICT, Programming, Mathematics and more. Sinhala, Singlish and English supported." />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/loader.css" />
+    <link rel="stylesheet" href="css/ai.css" />
+  </head>
+  <body>
+    <div class="cai-page">
+      <header class="cai-header">
+        <div class="cai-avatar" aria-hidden="true"><img src="images/ai-tutor.png" alt="Chathuranga AI" /></div>
+        <div class="cai-title">
+          <h1>Chathuranga AI</h1>
+          <p>Official AI Learning Assistant</p>
+        </div>
+        <div class="cai-header-actions">
+          <button class="cai-btn" id="caiNewChat" type="button">＋ New Chat</button>
+          <button class="cai-btn" id="caiClear" type="button">Clear</button>
+          <a class="cai-btn" href="home.html">← Home</a>
+        </div>
+      </header>
+
+      <div class="cai-main">
+        <aside class="cai-sidebar">
+          <h3>Conversations</h3>
+          <div class="cai-history" id="caiHistory"></div>
+        </aside>
+
+        <section class="cai-chat">
+          <div class="cai-messages" id="caiMessages">
+            <div class="cai-welcome" id="caiWelcome">
+              <h2>👋 ආයුබෝවන්!</h2>
+              <p id="caiWelcomeText">
+                මම Chathuranga AI. Sinhala | Singlish | English භාෂා තුනෙන්ම ඔබට උදව් කළ හැකිය.<br />
+                ICT, Programming, Mathematics, Science සහ අනෙකුත් විෂයයන් පිළිබඳ ප්‍රශ්න අසන්න.<br /><br />
+                <strong>අද ඔබ ඉගෙන ගැනීමට කැමති මොනවාද?</strong>
+              </p>
+            </div>
+          </div>
+
+          <form class="cai-composer" id="caiForm" autocomplete="off">
+            <textarea id="caiInput" placeholder="Ask anything... (Sinhala / Singlish / English)" rows="1" required></textarea>
+            <button class="cai-send" id="caiSend" type="submit" disabled>Send ▸</button>
+          </form>
+        </section>
+      </div>
+    </div>
+
+    <!-- Firebase SDK (compat) — same as other pages -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    <script>
+      const firebaseConfig = {
+        apiKey: "AIzaSyD7ujM1Yb1laA91ESAakI51nXkGmIqKljU",
+        authDomain: "chathuranga-classes-web.firebaseapp.com",
+        projectId: "chathuranga-classes-web",
+        storageBucket: "chathuranga-classes-web.firebasestorage.app",
+        messagingSenderId: "17337438971",
+        appId: "1:17337438971:web:a35e7f99e98fac218dd65e",
+      };
+      if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+      const db = firebase.firestore();
+    </script>
+    <script src="js/ai-tutor.js"></script>
+  </body>
+</html>
